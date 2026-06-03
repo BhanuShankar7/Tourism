@@ -55,19 +55,7 @@ export default function Hero({ onSearch }) {
               </div>
             </div>
 
-            {/* Social Proof */}
-            <div className="hero-social-proof">
-              <div className="avatar-stack">
-                <img src="/images/avatar_couple.png" alt="Traveler 1" />
-                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="Traveler 2" />
-                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" alt="Traveler 3" />
-                <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=100&q=80" alt="Traveler 4" />
-              </div>
-              <div className="proof-info">
-                <span className="proof-count">10K+ Happy Travelers</span>
-                <span className="proof-label">★ 4.8 Rating (2.4k reviews)</span>
-              </div>
-            </div>
+
           </div>
 
           {/* Right Column: Hero Image & Overlay Card */}
@@ -85,7 +73,7 @@ export default function Hero({ onSearch }) {
               </div>
               <div className="floating-card-meta">
                 <span className="floating-card-days">7 Days Trip</span>
-                <span className="floating-card-price">From $899</span>
+                <span className="floating-card-price">From ₹74,617</span>
               </div>
             </div>
           </div>

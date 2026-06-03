@@ -70,18 +70,18 @@ export default function Footer({ onNavigate }) {
           <div>
             <h3 className="footer-col-title">Contact Us</h3>
             <div className="footer-contacts">
-              <div className="contact-item">
+              <a href="tel:+919618344086" className="contact-item" style={{ textDecoration: 'none', color: 'inherit', display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
                 <Phone size={18} />
-                <span className="contact-text">+1 234 567 8900</span>
-              </div>
-              <div className="contact-item">
+                <span className="contact-text" style={{ transition: 'color 0.2s ease' }}>+91 9618344086</span>
+              </a>
+              <a href="mailto:zynrova@gmail.com" className="contact-item" style={{ textDecoration: 'none', color: 'inherit', display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
                 <Mail size={18} />
-                <span className="contact-text">hello@wanderly.com</span>
-              </div>
-              <div className="contact-item">
+                <span className="contact-text" style={{ transition: 'color 0.2s ease' }}>zynrova@gmail.com</span>
+              </a>
+              <a href="https://maps.google.com/?q=C162,+1st+Phase+Allwyn+Colony,+Kukatpally,+Hyderabad,+500072" target="_blank" rel="noopener noreferrer" className="contact-item" style={{ textDecoration: 'none', color: 'inherit', display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
                 <MapPin size={18} />
-                <span className="contact-text">123 Travel Avenue,<br />New York, NY 10001, USA</span>
-              </div>
+                <span className="contact-text" style={{ transition: 'color 0.2s ease' }}>C162, 1st Phase Allwyn Colony,<br />Kukatpally, Hyderabad, 500072</span>
+              </a>
             </div>
           </div>
         </div>

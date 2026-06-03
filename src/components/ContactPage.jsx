@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Phone, Mail, MapPin } from 'lucide-react';
 
-export default function ContactPage() {
+export default function ContactPage({ isSection = false }) {
   const [formData, setFormData] = useState({ firstName: '', lastName: '', email: '', message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
@@ -27,116 +27,141 @@ export default function ContactPage() {
   };
 
   return (
-    <section className="section" style={{ paddingTop: '160px' }}>
-      <div className="container">
-        <span className="section-subtitle">Get In Touch</span>
-        <h1 className="section-title" style={{ marginBottom: '8px' }}>Contact Our Travel Experts</h1>
-        <p style={{ color: 'var(--text-muted)', fontSize: '14px', maxWidth: '520px', margin: '0 auto 48px auto', textAlign: 'center' }}>
-          Have questions about a holiday package or want a customized travel itinerary? Drop us a message, and our local experts will guide you.
-        </p>
-
-        <div className="contact-layout-grid">
-          {/* Left Details Panel */}
-          <div className="contact-details-box">
-            <h3 className="timeline-title" style={{ fontSize: '18px', marginBottom: '8px' }}>Contact Information</h3>
-            <p style={{ fontSize: '13px', color: 'var(--text-muted)', lineHeight: '1.4' }}>
-              Reach out via call, email, or visit our headquarters. We are available 24/7 for active travel emergencies.
+    <>
+      {/* Contact Page Hero Section */}
+      {!isSection && (
+        <section className="contact-hero">
+          <div className="contact-hero-content">
+            <h1 className="contact-hero-title">Contact us</h1>
+            <p className="contact-hero-quote">
+              "To travel is to live. Let us help you design your next unforgettable adventure."
             </p>
+          </div>
+        </section>
+      )}
 
-            <div className="contact-info-list">
-              <div className="contact-detail-card">
-                <div className="contact-detail-icon"><Phone size={18} /></div>
-                <div>
-                  <div className="contact-detail-title">Call Us</div>
-                  <div className="contact-detail-desc">+1 234 567 8900</div>
-                </div>
-              </div>
-              <div className="contact-detail-card">
-                <div className="contact-detail-icon"><Mail size={18} /></div>
-                <div>
-                  <div className="contact-detail-title">Email Us</div>
-                  <div className="contact-detail-desc">hello@wanderly.com</div>
-                </div>
-              </div>
-              <div className="contact-detail-card">
-                <div className="contact-detail-icon"><MapPin size={18} /></div>
-                <div>
-                  <div className="contact-detail-title">Headquarters</div>
-                  <div className="contact-detail-desc">123 Travel Avenue, New York, NY 10001</div>
-                </div>
+      {/* Main Grid Section */}
+      <section className="section" style={{ backgroundColor: 'var(--bg-secondary)', padding: '80px 0' }}>
+        <div className="container">
+          <div className="contact-layout-grid">
+
+            {/* Left Side: Contact Details Card */}
+            <div className="contact-details-box" style={{ padding: '40px', boxShadow: 'var(--shadow-premium)', border: '1px solid var(--border-card)', backgroundColor: 'var(--bg-primary)', borderRadius: 'var(--radius-md)', height: 'fit-content' }}>
+              <h3 style={{ fontSize: '22px', fontWeight: '800', color: 'var(--primary)', marginBottom: '12px' }}>Contact Information</h3>
+              <p style={{ fontSize: '14px', color: 'var(--text-muted)', marginBottom: '32px', lineHeight: '1.6' }}>
+                Have questions about our destinations, custom tour packages, or itineraries? Get in touch with our travel experts directly. We are available 24/7.
+              </p>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
+                <a href="tel:+919618344086" className="contact-link-item">
+                  <div className="contact-detail-icon" style={{ borderRadius: '50%', width: '56px', height: '56px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, transition: 'background-color 0.2s ease, color 0.2s ease' }}>
+                    <Phone size={24} />
+                  </div>
+                  <div>
+                    <h4 style={{ fontSize: '16px', fontWeight: '700', color: 'var(--primary)', marginBottom: '4px' }}>Call Us</h4>
+                    <p style={{ fontSize: '14px', color: 'var(--text-muted)', fontWeight: '500' }}>+91 9618344086</p>
+                  </div>
+                </a>
+
+                <a href="mailto:zynrova@gmail.com" className="contact-link-item">
+                  <div className="contact-detail-icon" style={{ borderRadius: '50%', width: '56px', height: '56px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, transition: 'background-color 0.2s ease, color 0.2s ease' }}>
+                    <Mail size={24} />
+                  </div>
+                  <div>
+                    <h4 style={{ fontSize: '16px', fontWeight: '700', color: 'var(--primary)', marginBottom: '4px' }}>Email Us</h4>
+                    <p style={{ fontSize: '14px', color: 'var(--text-muted)', fontWeight: '500' }}>zynrova@gmail.com</p>
+                  </div>
+                </a>
+
+                <a href="https://maps.google.com/?q=C162,+1st+Phase+Allwyn+Colony,+Kukatpally,+Hyderabad,+500072" target="_blank" rel="noopener noreferrer" className="contact-link-item">
+                  <div className="contact-detail-icon" style={{ borderRadius: '50%', width: '56px', height: '56px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, transition: 'background-color 0.2s ease, color 0.2s ease' }}>
+                    <MapPin size={24} />
+                  </div>
+                  <div>
+                    <h4 style={{ fontSize: '16px', fontWeight: '700', color: 'var(--primary)', marginBottom: '4px' }}>Visit Us</h4>
+                    <p style={{ fontSize: '14px', color: 'var(--text-muted)', fontWeight: '500', lineHeight: '1.4' }}>
+                      C162, 1st Phase Allwyn Colony,<br />
+                      Kukatpally, Hyderabad, 500072
+                    </p>
+                  </div>
+                </a>
               </div>
             </div>
-          </div>
-
-          {/* Right Inquiry Form */}
-          <div className="contact-form-card">
-            <h3 className="contact-form-title">Send Us a Message</h3>
             
-            <form onSubmit={handleFormSubmit}>
-              {isSuccess && (
-                <div className="form-success-alert">
-                  Message Sent! We will get back to you within 24 hours.
-                </div>
-              )}
+            {/* Right Side: Inquiry Form */}
+            <div className="contact-form-card" style={{ boxShadow: 'var(--shadow-premium)', padding: '48px', border: '1px solid var(--border-card)', backgroundColor: 'var(--bg-primary)', borderRadius: 'var(--radius-md)' }}>
+              <h2 className="contact-form-title" style={{ fontSize: '26px', fontWeight: '800', marginBottom: '8px', color: 'var(--primary)' }}>Send Us a Message</h2>
+              <p style={{ color: 'var(--text-muted)', fontSize: '14px', marginBottom: '32px' }}>
+                Fill out the form below and our dedicated travel experts will get in touch with you within 24 hours to help plan your dream vacation.
+              </p>
+              
+              <form onSubmit={handleFormSubmit}>
+                {isSuccess && (
+                  <div className="form-success-alert">
+                    Message Sent! We will get back to you within 24 hours.
+                  </div>
+                )}
 
-              <div className="contact-form-row">
+                <div className="contact-form-row">
+                  <div className="contact-form-field">
+                    <label className="booking-field-label">First Name *</label>
+                    <input 
+                      type="text" 
+                      name="firstName"
+                      className="booking-form-input" 
+                      placeholder="John" 
+                      value={formData.firstName}
+                      onChange={handleInputChange}
+                      required
+                    />
+                  </div>
+                  <div className="contact-form-field">
+                    <label className="booking-field-label">Last Name</label>
+                    <input 
+                      type="text" 
+                      name="lastName"
+                      className="booking-form-input" 
+                      placeholder="Doe" 
+                      value={formData.lastName}
+                      onChange={handleInputChange}
+                    />
+                  </div>
+                </div>
+
                 <div className="contact-form-field">
-                  <label className="booking-field-label">First Name *</label>
+                  <label className="booking-field-label">Email Address *</label>
                   <input 
-                    type="text" 
-                    name="firstName"
+                    type="email" 
+                    name="email"
                     className="booking-form-input" 
-                    placeholder="John" 
-                    value={formData.firstName}
+                    placeholder="john.doe@example.com" 
+                    value={formData.email}
                     onChange={handleInputChange}
                     required
                   />
                 </div>
+
                 <div className="contact-form-field">
-                  <label className="booking-field-label">Last Name</label>
-                  <input 
-                    type="text" 
-                    name="lastName"
-                    className="booking-form-input" 
-                    placeholder="Doe" 
-                    value={formData.lastName}
+                  <label className="booking-field-label">Message *</label>
+                  <textarea 
+                    name="message"
+                    className="contact-textarea" 
+                    placeholder="Tell us about your travel plans..." 
+                    value={formData.message}
                     onChange={handleInputChange}
+                    required
                   />
                 </div>
-              </div>
 
-              <div className="contact-form-field">
-                <label className="booking-field-label">Email Address *</label>
-                <input 
-                  type="email" 
-                  name="email"
-                  className="booking-form-input" 
-                  placeholder="john.doe@example.com" 
-                  value={formData.email}
-                  onChange={handleInputChange}
-                  required
-                />
-              </div>
+                <button type="submit" className="btn-primary" style={{ width: '100%', justifyContent: 'center', marginTop: '12px', padding: '16px' }}>
+                  {isSubmitting ? 'Sending Message...' : 'Send Message'}
+                </button>
+              </form>
+            </div>
 
-              <div className="contact-form-field">
-                <label className="booking-field-label">Message *</label>
-                <textarea 
-                  name="message"
-                  className="contact-textarea" 
-                  placeholder="Tell us about your travel plans..." 
-                  value={formData.message}
-                  onChange={handleInputChange}
-                  required
-                />
-              </div>
-
-              <button type="submit" className="btn-primary" style={{ width: '100%', justifyContent: 'center', marginTop: '12px' }}>
-                {isSubmitting ? 'Sending Message...' : 'Send Message'}
-              </button>
-            </form>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

@@ -7,7 +7,7 @@ const destinationsData = [
     title: 'Santorini, Greece',
     rating: '4.9',
     days: '5 Days Trip',
-    price: '$1,199',
+    price: '₹99,517',
     tag: 'Best Seller',
     image: '/images/hero_santorini.png'
   },
@@ -16,7 +16,7 @@ const destinationsData = [
     title: 'Maldives',
     rating: '4.8',
     days: '4 Days Trip',
-    price: '$1,049',
+    price: '₹87,067',
     tag: 'Trending',
     image: '/images/maldives_bungalows.png'
   },
@@ -25,7 +25,7 @@ const destinationsData = [
     title: 'Swiss Alps',
     rating: '4.9',
     days: '6 Days Trip',
-    price: '$1,299',
+    price: '₹1,07,817',
     tag: 'Adventure',
     image: '/images/swiss_alps.png'
   },
@@ -34,7 +34,7 @@ const destinationsData = [
     title: 'Bali, Indonesia',
     rating: '4.8',
     days: '7 Days Trip',
-    price: '$899',
+    price: '₹74,617',
     tag: 'Relaxing',
     image: '/images/bali_island.png'
   }

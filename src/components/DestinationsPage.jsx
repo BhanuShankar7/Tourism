@@ -164,7 +164,7 @@ export default function DestinationsPage() {
             <div className="filter-group">
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                 <label className="filter-label">Max Budget</label>
-                <span style={{ fontSize: '11px', fontWeight: 'bold', color: 'var(--accent)' }}>${maxPrice}</span>
+                <span style={{ fontSize: '11px', fontWeight: 'bold', color: 'var(--accent)' }}>₹{Math.round(maxPrice * 83).toLocaleString('en-IN')}</span>
               </div>
               <input 
                 type="range" 
@@ -203,7 +203,7 @@ export default function DestinationsPage() {
                   <div className="dest-footer">
                     <div>
                       <div className="dest-price-label">From</div>
-                      <div className="dest-price-val">${dest.price}</div>
+                      <div className="dest-price-val">₹{Math.round(dest.price * 83).toLocaleString('en-IN')}</div>
                     </div>
                     <button className="btn-outline" style={{ padding: '6px 14px', fontSize: '12px' }}>
                       Explore

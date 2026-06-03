@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import PopularDestinations from './components/PopularDestinations';
@@ -19,12 +19,51 @@ import ContactPage from './components/ContactPage';
 
 function App() {
   const [currentPage, setCurrentPage] = useState('home');
+  const [activeSection, setActiveSection] = useState('home');
   const [selectedItem, setSelectedItem] = useState(null);
 
+  useEffect(() => {
+    if (currentPage !== 'home') return;
+
+    const handleScroll = () => {
+      const sections = ['home', 'destinations', 'about', 'tours', 'blog', 'contact'];
+      const scrollPosition = window.scrollY + 120; // offset for sticky header
+
+      for (const section of sections) {
+        const el = document.getElementById(section);
+        if (el) {
+          const top = el.offsetTop;
+          const height = el.offsetHeight;
+          if (scrollPosition >= top && scrollPosition < top + height) {
+            setActiveSection(section);
+            break;
+          }
+        }
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [currentPage]);
+
   const handleNavigate = (page) => {
-    setCurrentPage(page);
-    setSelectedItem(null);
-    window.scrollTo(0, 0);
+    setActiveSection(page);
+    
+    // Always navigate to home context first if we were on subpages
+    if (currentPage !== 'home') {
+      setCurrentPage('home');
+      setTimeout(() => {
+        const el = document.getElementById(page);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 100);
+    } else {
+      const el = document.getElementById(page);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
   };
 
   const handleSelectPackage = (id) => {
@@ -48,24 +87,25 @@ function App() {
   };
 
   const handleSearch = (searchData) => {
-    // When searching on the hero widget, we can redirect directly to the Destinations page
+    // When searching on the hero widget, scroll to destinations section
     handleNavigate('destinations');
   };
 
   return (
     <>
-      <Navbar onNavigate={handleNavigate} currentPage={currentPage} />
+      <Navbar onNavigate={handleNavigate} currentPage={currentPage === 'home' ? activeSection : currentPage} />
       <main style={{ minHeight: '80vh' }}>
         {currentPage === 'home' && (
           <>
-            <Hero onSearch={handleSearch} />
-            <PopularDestinations />
-            <WhyChooseUs />
-            <TopExperiences />
-            <HolidayPackages onSelectPackage={handleSelectPackage} />
-            <TravelStories onSelectArticle={handleSelectArticle} />
-            <Testimonials />
-            <CTA />
+            <div id="home"><Hero onSearch={handleSearch} /></div>
+            <div id="destinations"><PopularDestinations /></div>
+            <div id="about"><WhyChooseUs /></div>
+            <div id="experiences"><TopExperiences /></div>
+            <div id="tours"><HolidayPackages onSelectPackage={handleSelectPackage} /></div>
+            <div id="blog"><TravelStories onSelectArticle={handleSelectArticle} /></div>
+            <div id="testimonials"><Testimonials /></div>
+            <div id="contact"><ContactPage isSection={true} /></div>
+            <div id="cta"><CTA /></div>
           </>
         )}
         {currentPage === 'destinations' && <DestinationsPage />}

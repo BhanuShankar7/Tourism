@@ -6,7 +6,7 @@ const toursList = [
     id: 1,
     title: 'Romantic Getaway',
     days: '5 Days Trip',
-    price: 799,
+    price: 66317,
     image: '/images/romantic_beach.png',
     overview: 'Escape with your partner to a tropical sanctuary. Enjoy private candlelit dinners on the beach, relaxing couples spa treatments, and pristine sunsets overlooking turquoise ocean lagoons.',
     rating: '4.9',
@@ -24,7 +24,7 @@ const toursList = [
     id: 2,
     title: 'Family Vacation',
     days: '6 Days Trip',
-    price: 1199,
+    price: 99517,
     image: '/images/family_beach.png',
     overview: 'Make memories that last a lifetime. This family-centered getaway features engaging children activities, guided snorkeling outings, interactive cultural crafts, and spacious family suites.',
     rating: '4.8',
@@ -43,7 +43,7 @@ const toursList = [
     id: 3,
     title: 'Luxury Escape',
     days: '5 Days Trip',
-    price: 1499,
+    price: 124417,
     image: '/images/luxury_resort.png',
     overview: 'Experience the ultimate definition of lavish relaxation. This luxury vacation includes premium butler assistance, private infinity pool villas, helicopter airport transfers, and fine dining pairings.',
     rating: '4.9',
@@ -167,7 +167,7 @@ export default function ToursPage({ selectedItem, setSelectedItem }) {
               <div className="booking-price-header">
                 <div>
                   <span className="package-price-label">Price per person</span>
-                  <div className="booking-price-amount">${activeTour.price}</div>
+                  <div className="booking-price-amount">₹{activeTour.price.toLocaleString('en-IN')}</div>
                 </div>
                 <div style={{ fontSize: '12px', color: 'var(--text-light)', fontWeight: 'bold' }}>All Taxes Included</div>
               </div>
@@ -208,16 +208,16 @@ export default function ToursPage({ selectedItem, setSelectedItem }) {
                 {/* Live Price Calculator */}
                 <div className="booking-price-calc">
                   <div className="calc-row">
-                    <span>Base Fare (${activeTour.price} × {guestsCount})</span>
-                    <span>${activeTour.price * guestsCount}</span>
+                    <span>Base Fare (₹{activeTour.price.toLocaleString('en-IN')} × {guestsCount})</span>
+                    <span>₹{(activeTour.price * guestsCount).toLocaleString('en-IN')}</span>
                   </div>
                   <div className="calc-row">
                     <span>Booking Discount (5%)</span>
-                    <span>-${Math.round(activeTour.price * guestsCount * 0.05)}</span>
+                    <span>-₹{Math.round(activeTour.price * guestsCount * 0.05).toLocaleString('en-IN')}</span>
                   </div>
                   <div className="calc-row total">
                     <span>Estimated Total</span>
-                    <span>${activeTour.price * guestsCount - Math.round(activeTour.price * guestsCount * 0.05)}</span>
+                    <span>₹{(activeTour.price * guestsCount - Math.round(activeTour.price * guestsCount * 0.05)).toLocaleString('en-IN')}</span>
                   </div>
                 </div>
 
@@ -256,7 +256,7 @@ export default function ToursPage({ selectedItem, setSelectedItem }) {
                 <div className="package-footer">
                   <div className="package-price-wrap">
                     <span className="package-price-label">From</span>
-                    <span className="package-price-val">${pkg.price}</span>
+                    <span className="package-price-val">₹{pkg.price.toLocaleString('en-IN')}</span>
                   </div>
                   <button 
                     onClick={() => setSelectedItem(pkg.id)} 

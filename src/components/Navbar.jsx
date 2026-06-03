@@ -95,7 +95,7 @@ export default function Navbar({ onNavigate, currentPage }) {
 
         {/* Action Buttons */}
         <div className="nav-actions">
-          <button onClick={() => handleLinkClick('tours')} className="btn-primary" style={{ padding: '10px 22px' }}>
+          <button onClick={() => handleLinkClick('tours')} className="btn-primary nav-book-btn" style={{ padding: '10px 22px' }}>
             Book Now &rarr;
           </button>
           <button 
@@ -125,12 +125,12 @@ export default function Navbar({ onNavigate, currentPage }) {
           gap: '16px',
           borderBottom: '1px solid #e2e8f0'
         }}>
-          <button onClick={() => handleLinkClick('home')} className={`nav-link ${currentPage === 'home' ? 'active' : ''}`} style={{ border: 'none', background: 'none', cursor: 'pointer', textAlign: 'left' }}>Home</button>
-          <button onClick={() => handleLinkClick('destinations')} className={`nav-link ${currentPage === 'destinations' ? 'active' : ''}`} style={{ border: 'none', background: 'none', cursor: 'pointer', textAlign: 'left' }}>Destinations</button>
-          <button onClick={() => handleLinkClick('tours')} className={`nav-link ${currentPage === 'tours' ? 'active' : ''}`} style={{ border: 'none', background: 'none', cursor: 'pointer', textAlign: 'left' }}>Tour Packages</button>
-          <button onClick={() => handleLinkClick('blog')} className={`nav-link ${currentPage === 'blog' ? 'active' : ''}`} style={{ border: 'none', background: 'none', cursor: 'pointer', textAlign: 'left' }}>Stories & Tips</button>
-          <button onClick={() => handleLinkClick('about')} className={`nav-link ${currentPage === 'about' ? 'active' : ''}`} style={{ border: 'none', background: 'none', cursor: 'pointer', textAlign: 'left' }}>About Us</button>
-          <button onClick={() => handleLinkClick('contact')} className={`nav-link ${currentPage === 'contact' ? 'active' : ''}`} style={{ border: 'none', background: 'none', cursor: 'pointer', textAlign: 'left' }}>Contact Us</button>
+          <button onClick={() => handleLinkClick('home')} className={`nav-link ${currentPage === 'home' ? 'active' : ''}`} style={{ border: 'none', background: 'none', cursor: 'pointer', textAlign: 'left', width: 'fit-content' }}>Home</button>
+          <button onClick={() => handleLinkClick('destinations')} className={`nav-link ${currentPage === 'destinations' ? 'active' : ''}`} style={{ border: 'none', background: 'none', cursor: 'pointer', textAlign: 'left', width: 'fit-content' }}>Destinations</button>
+          <button onClick={() => handleLinkClick('tours')} className={`nav-link ${currentPage === 'tours' ? 'active' : ''}`} style={{ border: 'none', background: 'none', cursor: 'pointer', textAlign: 'left', width: 'fit-content' }}>Tour Packages</button>
+          <button onClick={() => handleLinkClick('blog')} className={`nav-link ${currentPage === 'blog' ? 'active' : ''}`} style={{ border: 'none', background: 'none', cursor: 'pointer', textAlign: 'left', width: 'fit-content' }}>Stories & Tips</button>
+          <button onClick={() => handleLinkClick('about')} className={`nav-link ${currentPage === 'about' ? 'active' : ''}`} style={{ border: 'none', background: 'none', cursor: 'pointer', textAlign: 'left', width: 'fit-content' }}>About Us</button>
+          <button onClick={() => handleLinkClick('contact')} className={`nav-link ${currentPage === 'contact' ? 'active' : ''}`} style={{ border: 'none', background: 'none', cursor: 'pointer', textAlign: 'left', width: 'fit-content' }}>Contact Us</button>
           <button onClick={() => handleLinkClick('tours')} className="btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
             Book Now &rarr;
           </button>

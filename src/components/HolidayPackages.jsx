@@ -6,21 +6,21 @@ const packagesData = [
     id: 1,
     title: 'Romantic Getaway',
     days: '5 Days Trip',
-    price: '$799',
+    price: '₹66,317',
     image: '/images/romantic_beach.png'
   },
   {
     id: 2,
     title: 'Family Vacation',
     days: '6 Days Trip',
-    price: '$1,199',
+    price: '₹99,517',
     image: '/images/family_beach.png'
   },
   {
     id: 3,
     title: 'Luxury Escape',
     days: '5 Days Trip',
-    price: '$1,499',
+    price: '₹1,24,417',
     image: '/images/luxury_resort.png'
   }
 ];
