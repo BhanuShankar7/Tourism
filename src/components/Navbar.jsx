@@ -28,7 +28,7 @@ export default function Navbar({ onNavigate, currentPage }) {
         <button onClick={() => handleLinkClick('home')} className="logo-wrapper" style={{ border: 'none', background: 'none', padding: 0, textAlign: 'left', cursor: 'pointer' }}>
           <div className="logo-main">
             <Send className="logo-icon" size={22} style={{ transform: 'rotate(-30deg)' }} />
-            Wanderly<span>.</span>
+            Wanderly
           </div>
           <span className="logo-tagline">Explore. Dream. Discover.</span>
         </button>

@@ -17,7 +17,7 @@ export default function Footer({ onNavigate }) {
           <div className="footer-brand">
             <button onClick={() => handleNav('home')} className="footer-brand-logo" style={{ border: 'none', background: 'none', padding: 0, textAlign: 'left', cursor: 'pointer' }}>
               <Send size={22} style={{ transform: 'rotate(-30deg)' }} />
-              Wanderly<span>.</span>
+              Wanderly
             </button>
             <p className="footer-brand-desc">
               We help you discover breathtaking destinations, handpicked experiences, and unforgettable journeys tailored just for you.
