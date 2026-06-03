@@ -25,7 +25,7 @@ const packagesData = [
   }
 ];
 
-export default function HolidayPackages() {
+export default function HolidayPackages({ onSelectPackage }) {
   return (
     <section id="packages" className="section section-bg">
       <div className="container">
@@ -34,14 +34,18 @@ export default function HolidayPackages() {
             <span className="section-subtitle">Explore Packages</span>
             <h2 className="section-title">Best Holiday Packages For You</h2>
           </div>
-          <a href="#packages" className="view-all-link">
+          <button 
+            onClick={() => onSelectPackage && onSelectPackage(null)} 
+            className="view-all-link"
+            style={{ border: 'none', background: 'none', cursor: 'pointer' }}
+          >
             View All Packages <ArrowRight size={16} />
-          </a>
+          </button>
         </div>
 
         <div className="packages-grid">
           {packagesData.map((pkg) => (
-            <article key={pkg.id} className="package-card">
+            <article key={pkg.id} className="package-card" style={{ cursor: 'pointer' }} onClick={() => onSelectPackage && onSelectPackage(pkg.id)}>
               <div className="package-img-container">
                 <img src={pkg.image} alt={pkg.title} loading="lazy" />
               </div>
@@ -55,7 +59,14 @@ export default function HolidayPackages() {
                     <span className="package-price-label">From</span>
                     <span className="package-price-val">{pkg.price}</span>
                   </div>
-                  <button className="package-arrow" aria-label={`View ${pkg.title} details`}>
+                  <button 
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onSelectPackage && onSelectPackage(pkg.id);
+                    }} 
+                    className="package-arrow" 
+                    aria-label={`View ${pkg.title} details`}
+                  >
                     <ChevronRight size={20} />
                   </button>
                 </div>

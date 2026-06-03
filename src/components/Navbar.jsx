@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Send, Globe, Menu, X } from 'lucide-react';
+import { Send, Menu, X } from 'lucide-react';
 
-export default function Navbar() {
+export default function Navbar({ onNavigate, currentPage }) {
   const [isSticky, setIsSticky] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -17,47 +17,99 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const handleLinkClick = (page) => {
+    onNavigate(page);
+    setIsMobileMenuOpen(false);
+  };
+
   return (
     <header className={`navbar-header ${isSticky ? 'sticky' : ''}`}>
       <div className="container navbar-container">
-        <a href="#" className="logo-wrapper">
+        <button onClick={() => handleLinkClick('home')} className="logo-wrapper" style={{ border: 'none', background: 'none', padding: 0, textAlign: 'left', cursor: 'pointer' }}>
           <div className="logo-main">
             <Send className="logo-icon" size={22} style={{ transform: 'rotate(-30deg)' }} />
             Wanderly<span>.</span>
           </div>
           <span className="logo-tagline">Explore. Dream. Discover.</span>
-        </a>
+        </button>
 
         {/* Desktop Nav Menu */}
         <nav>
           <ul className="nav-menu">
-            <li><a href="#" className="nav-link active">Home</a></li>
-            <li><a href="#destinations" className="nav-link">Destinations</a></li>
-            <li><a href="#packages" className="nav-link">Tours</a></li>
-            <li><a href="#stories" className="nav-link">Travel Guide</a></li>
-            <li><a href="#why-choose-us" className="nav-link">About Us</a></li>
+            <li>
+              <button 
+                onClick={() => handleLinkClick('home')} 
+                className={`nav-link ${currentPage === 'home' ? 'active' : ''}`}
+                style={{ border: 'none', background: 'none', cursor: 'pointer' }}
+              >
+                Home
+              </button>
+            </li>
+            <li>
+              <button 
+                onClick={() => handleLinkClick('destinations')} 
+                className={`nav-link ${currentPage === 'destinations' ? 'active' : ''}`}
+                style={{ border: 'none', background: 'none', cursor: 'pointer' }}
+              >
+                Destinations
+              </button>
+            </li>
+            <li>
+              <button 
+                onClick={() => handleLinkClick('tours')} 
+                className={`nav-link ${currentPage === 'tours' ? 'active' : ''}`}
+                style={{ border: 'none', background: 'none', cursor: 'pointer' }}
+              >
+                Tour Packages
+              </button>
+            </li>
+            <li>
+              <button 
+                onClick={() => handleLinkClick('blog')} 
+                className={`nav-link ${currentPage === 'blog' ? 'active' : ''}`}
+                style={{ border: 'none', background: 'none', cursor: 'pointer' }}
+              >
+                Stories & Tips
+              </button>
+            </li>
+            <li>
+              <button 
+                onClick={() => handleLinkClick('about')} 
+                className={`nav-link ${currentPage === 'about' ? 'active' : ''}`}
+                style={{ border: 'none', background: 'none', cursor: 'pointer' }}
+              >
+                About Us
+              </button>
+            </li>
+            <li>
+              <button 
+                onClick={() => handleLinkClick('contact')} 
+                className={`nav-link ${currentPage === 'contact' ? 'active' : ''}`}
+                style={{ border: 'none', background: 'none', cursor: 'pointer' }}
+              >
+                Contact Us
+              </button>
+            </li>
           </ul>
         </nav>
 
         {/* Action Buttons */}
         <div className="nav-actions">
-          <button className="lang-toggle" aria-label="Toggle language">
-            <Globe size={18} />
-          </button>
-          <button className="btn-primary" style={{ padding: '10px 22px' }}>
+          <button onClick={() => handleLinkClick('tours')} className="btn-primary" style={{ padding: '10px 22px' }}>
             Book Now &rarr;
           </button>
           <button 
             className="hamburger" 
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Toggle mobile menu"
+            style={{ cursor: 'pointer' }}
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </div>
       
-      {/* Mobile Menu (Optional dynamic overlay style) */}
+      {/* Mobile Menu */}
       {isMobileMenuOpen && (
         <div className="mobile-menu-overlay" style={{
           position: 'fixed',
@@ -73,12 +125,13 @@ export default function Navbar() {
           gap: '16px',
           borderBottom: '1px solid #e2e8f0'
         }}>
-          <a href="#" className="nav-link active" onClick={() => setIsMobileMenuOpen(false)}>Home</a>
-          <a href="#destinations" className="nav-link" onClick={() => setIsMobileMenuOpen(false)}>Destinations</a>
-          <a href="#packages" className="nav-link" onClick={() => setIsMobileMenuOpen(false)}>Tours</a>
-          <a href="#stories" className="nav-link" onClick={() => setIsMobileMenuOpen(false)}>Travel Guide</a>
-          <a href="#why-choose-us" className="nav-link" onClick={() => setIsMobileMenuOpen(false)}>About Us</a>
-          <button className="btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
+          <button onClick={() => handleLinkClick('home')} className={`nav-link ${currentPage === 'home' ? 'active' : ''}`} style={{ border: 'none', background: 'none', cursor: 'pointer', textAlign: 'left' }}>Home</button>
+          <button onClick={() => handleLinkClick('destinations')} className={`nav-link ${currentPage === 'destinations' ? 'active' : ''}`} style={{ border: 'none', background: 'none', cursor: 'pointer', textAlign: 'left' }}>Destinations</button>
+          <button onClick={() => handleLinkClick('tours')} className={`nav-link ${currentPage === 'tours' ? 'active' : ''}`} style={{ border: 'none', background: 'none', cursor: 'pointer', textAlign: 'left' }}>Tour Packages</button>
+          <button onClick={() => handleLinkClick('blog')} className={`nav-link ${currentPage === 'blog' ? 'active' : ''}`} style={{ border: 'none', background: 'none', cursor: 'pointer', textAlign: 'left' }}>Stories & Tips</button>
+          <button onClick={() => handleLinkClick('about')} className={`nav-link ${currentPage === 'about' ? 'active' : ''}`} style={{ border: 'none', background: 'none', cursor: 'pointer', textAlign: 'left' }}>About Us</button>
+          <button onClick={() => handleLinkClick('contact')} className={`nav-link ${currentPage === 'contact' ? 'active' : ''}`} style={{ border: 'none', background: 'none', cursor: 'pointer', textAlign: 'left' }}>Contact Us</button>
+          <button onClick={() => handleLinkClick('tours')} className="btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
             Book Now &rarr;
           </button>
         </div>

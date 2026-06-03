@@ -1,17 +1,24 @@
 import React from 'react';
 import { Send, Phone, Mail, MapPin } from 'lucide-react';
 
-export default function Footer() {
+export default function Footer({ onNavigate }) {
+  const handleNav = (page) => {
+    if (onNavigate) {
+      onNavigate(page);
+      window.scrollTo(0, 0);
+    }
+  };
+
   return (
     <footer className="footer-wrapper">
       <div className="container">
         <div className="footer-top">
           {/* Column 1: Brand Info */}
           <div className="footer-brand">
-            <div className="footer-brand-logo">
+            <button onClick={() => handleNav('home')} className="footer-brand-logo" style={{ border: 'none', background: 'none', padding: 0, textAlign: 'left', cursor: 'pointer' }}>
               <Send size={22} style={{ transform: 'rotate(-30deg)' }} />
               Wanderly<span>.</span>
-            </div>
+            </button>
             <p className="footer-brand-desc">
               We help you discover breathtaking destinations, handpicked experiences, and unforgettable journeys tailored just for you.
             </p>
@@ -38,11 +45,12 @@ export default function Footer() {
           <div>
             <h3 className="footer-col-title">Quick Links</h3>
             <ul className="footer-menu">
-              <li><a href="#" className="footer-menu-link">Home</a></li>
-              <li><a href="#destinations" className="footer-menu-link">Destinations</a></li>
-              <li><a href="#packages" className="footer-menu-link">Tours</a></li>
-              <li><a href="#stories" className="footer-menu-link">Travel Guide</a></li>
-              <li><a href="#why-choose-us" className="footer-menu-link">About Us</a></li>
+              <li><button onClick={() => handleNav('home')} className="footer-menu-link" style={{ border: 'none', background: 'none', cursor: 'pointer', color: 'inherit', font: 'inherit', textAlign: 'left', padding: 0 }}>Home</button></li>
+              <li><button onClick={() => handleNav('destinations')} className="footer-menu-link" style={{ border: 'none', background: 'none', cursor: 'pointer', color: 'inherit', font: 'inherit', textAlign: 'left', padding: 0 }}>Destinations</button></li>
+              <li><button onClick={() => handleNav('tours')} className="footer-menu-link" style={{ border: 'none', background: 'none', cursor: 'pointer', color: 'inherit', font: 'inherit', textAlign: 'left', padding: 0 }}>Tour Packages</button></li>
+              <li><button onClick={() => handleNav('blog')} className="footer-menu-link" style={{ border: 'none', background: 'none', cursor: 'pointer', color: 'inherit', font: 'inherit', textAlign: 'left', padding: 0 }}>Stories & Tips</button></li>
+              <li><button onClick={() => handleNav('about')} className="footer-menu-link" style={{ border: 'none', background: 'none', cursor: 'pointer', color: 'inherit', font: 'inherit', textAlign: 'left', padding: 0 }}>About Us</button></li>
+              <li><button onClick={() => handleNav('contact')} className="footer-menu-link" style={{ border: 'none', background: 'none', cursor: 'pointer', color: 'inherit', font: 'inherit', textAlign: 'left', padding: 0 }}>Contact Us</button></li>
             </ul>
           </div>
 

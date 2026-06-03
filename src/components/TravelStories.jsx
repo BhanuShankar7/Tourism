@@ -25,7 +25,7 @@ const storiesData = [
   }
 ];
 
-export default function TravelStories() {
+export default function TravelStories({ onSelectArticle }) {
   return (
     <section id="stories" className="section">
       <div className="container">
@@ -34,14 +34,18 @@ export default function TravelStories() {
             <span className="section-subtitle">Travel Stories & Tips</span>
             <h2 className="section-title">For Your Next Trip</h2>
           </div>
-          <a href="#stories" className="view-all-link">
+          <button 
+            onClick={() => onSelectArticle && onSelectArticle(null)} 
+            className="view-all-link"
+            style={{ border: 'none', background: 'none', cursor: 'pointer' }}
+          >
             View All Articles <ArrowRight size={16} />
-          </a>
+          </button>
         </div>
 
         <div className="stories-grid">
           {storiesData.map((story) => (
-            <article key={story.id} className="story-card">
+            <article key={story.id} className="story-card" style={{ cursor: 'pointer' }} onClick={() => onSelectArticle && onSelectArticle(story.id)}>
               <div className="story-img-container">
                 <img src={story.image} alt={story.title} loading="lazy" />
               </div>
@@ -54,9 +58,16 @@ export default function TravelStories() {
                 
                 <h3 className="story-title">{story.title}</h3>
                 
-                <a href="#stories" className="story-readmore-link">
+                <button 
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onSelectArticle && onSelectArticle(story.id);
+                  }} 
+                  className="story-readmore-link"
+                  style={{ border: 'none', background: 'none', cursor: 'pointer', padding: 0 }}
+                >
                   Read Article <ArrowRight size={14} />
-                </a>
+                </button>
               </div>
             </article>
           ))}
